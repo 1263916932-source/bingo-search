@@ -4,78 +4,243 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4F8DFF">
+<meta name="referrer" content="no-referrer">
 <title>我的资源离线查询</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--text:#1f2937;--muted:#6b7280;--blue:#2563eb;--chip:#f1f5f9}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--text:#e6e8ec;--muted:#8b93a1;--blue:#5b9bff;--chip:#1e242e}}
+:root{
+  --bg:#f4f6fb;--card:#ffffff;--line:#e5e9f3;--text:#1a2233;--muted:#6d768c;
+  --brand:#4F8DFF;--brand2:#6f5cf5;--chip:#eef2fb;--chiptx:#41506e;
+  --shadow:0 12px 30px -20px rgba(38,58,130,.55);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1117;--card:#181b23;--line:#2a2f3c;--text:#e8eaf0;--muted:#8b93a5;
+    --brand:#7aa8ff;--brand2:#a08cff;--chip:#202634;--chiptx:#b8c2d8;
+    --shadow:0 14px 34px -22px rgba(0,0,0,.9)}
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:18px 14px 40px;background:var(--bg);color:var(--text);
-  font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-.wrap{max-width:820px;margin:0 auto}
-h1{font-size:19px;margin:0 0 2px}
-.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
-.searchrow{display:flex;gap:8px}
-input[type=search]{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
-  background:var(--card);color:var(--text);font:inherit;outline:none}
-input[type=search]:focus{border-color:var(--blue)}
-button{font:inherit;border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#fff;cursor:pointer}
-button.ghost{background:var(--chip);color:var(--text)}
-button:disabled{opacity:.6}
+html,body{height:100%}
+body{margin:0;color:var(--text);min-height:100%;
+  background:radial-gradient(1100px 420px at 50% -180px,rgba(79,141,255,.16),transparent 70%),var(--bg);
+  font:14px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px calc(34px + env(safe-area-inset-bottom));
+  min-height:100vh;display:flex;flex-direction:column}
+
+/* 品牌头 */
+.top{display:flex;align-items:center;gap:11px;padding:2px 2px 14px}
+.top .logo{flex:none;filter:drop-shadow(0 8px 14px rgba(90,120,255,.30))}
+.bn{font-size:17.5px;font-weight:800;letter-spacing:.2px;line-height:1.25}
+.bn i{font-style:normal;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.bs{font-size:11.5px;color:var(--muted);letter-spacing:.5px;margin-top:3px}
+.ver{margin-left:auto;flex:none;font-size:11px;color:var(--muted);background:var(--card);
+  border:1px solid var(--line);border-radius:99px;padding:4px 9px;white-space:nowrap}
+
+/* 搜索区 */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:17px 16px 15px;box-shadow:var(--shadow)}
+.ht{font-size:20px;font-weight:800;letter-spacing:.2px;margin:0 0 3px}
+.sub{color:var(--muted);font-size:12.5px}
+.searchrow{display:flex;gap:9px;margin-top:14px}
+.field{display:flex;align-items:center;gap:9px;flex:1;min-width:0;
+  border:1px solid var(--line);background:var(--chip);border-radius:13px;padding:0 12px;
+  transition:border-color .18s,box-shadow .18s,background .18s}
+.field:focus-within{border-color:var(--brand);background:var(--card);
+  box-shadow:0 0 0 4px rgba(79,141,255,.15)}
+.field svg{flex:none;color:var(--muted)}
+input[type=search]{flex:1;min-width:0;border:0;background:transparent;color:var(--text);
+  font:inherit;padding:12px 0;outline:none}
+input[type=search]::placeholder{color:var(--muted)}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+button{font:inherit;border:0;border-radius:13px;padding:12px 20px;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:600;
+  box-shadow:0 8px 18px -10px rgba(79,141,255,.9);transition:transform .12s}
+button:active{transform:translateY(1px)}
+button.ghost{background:var(--chip);color:var(--chiptx);font-weight:500;box-shadow:none}
+button:disabled{opacity:.55;cursor:default;box-shadow:none}
 .bar{height:4px;background:var(--chip);border-radius:9px;overflow:hidden;margin:12px 0 0;display:none}
-.bar>i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
-.tip{color:var(--muted);font-size:12px;margin-top:8px}
-.sum{color:var(--muted);font-size:13px;margin:16px 0 10px}
-.pkg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:12px}
-.ph{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
-.pt{font-weight:600;font-size:14.5px;word-break:break-all}
-.kind{font-size:11.5px;color:#fff;background:#4F8DFF;border-radius:5px;padding:1px 6px;flex:none}
-.meta{color:var(--muted);font-size:12px;margin-bottom:8px}
-.f{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:7px 0;
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));
+  transition:width .2s}
+.tip{color:var(--muted);font-size:12px;margin-top:9px}
+.tip:empty{display:none}
+
+/* 筛选 + 排序 */
+.filters{margin-top:14px;display:none}
+.filters.on{display:block}
+.frow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.frow .lb{color:var(--muted);font-size:11.5px;flex:none;width:34px}
+.fchip{font-size:12px;padding:4px 9px;border-radius:9px;background:var(--chip);color:var(--chiptx);
+  border:1px solid transparent;cursor:pointer;box-shadow:none;font-weight:500;transition:.15s}
+.fchip i{font-style:normal;color:var(--muted);font-size:11px;margin-left:3px}
+.fchip:hover{border-color:rgba(79,141,255,.4)}
+.fchip.on{background:rgba(79,141,255,.14);border-color:rgba(79,141,255,.55);color:var(--brand)}
+.fchip.on i{color:var(--brand);opacity:.8}
+.sortrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);border-radius:10px;padding:6px 8px;outline:none}
+.clearf{font-size:12px;padding:4px 9px;border-radius:9px;background:transparent;color:var(--ant,#e0653c);
+  box-shadow:none;border:1px dashed var(--line);font-weight:500}
+
+/* 结果 */
+.sum{color:var(--muted);font-size:12.5px;margin:16px 2px 11px;min-height:20px}
+.linkbtn{background:none;border:0;padding:0;margin:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;box-shadow:none}
+.linkbtn:hover{color:var(--brand2)}
+.sum b{color:var(--text)}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px 15px;margin-bottom:12px;box-shadow:var(--shadow);
+  transition:transform .15s,border-color .15s;scroll-margin-top:16px}
+.pkg:hover{transform:translateY(-1px);border-color:rgba(79,141,255,.45)}
+.pkg.hl{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,141,255,.18),var(--shadow)}
+.ph{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.pt{font-weight:700;font-size:14.5px;word-break:break-all;line-height:1.45}
+.kind{font-size:11px;color:var(--brand);background:rgba(79,141,255,.12);border:1px solid rgba(79,141,255,.22);
+  border-radius:7px;padding:1px 7px;flex:none;white-space:nowrap}
+.bad{font-size:11px;color:#d9534f;background:rgba(217,83,79,.10);border:1px solid rgba(217,83,79,.28);
+  border-radius:7px;padding:1px 7px;flex:none;white-space:nowrap}
+/* 规格小标签：一类一色相，浓淡统一 */
+.sps{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+.sp{font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid transparent;white-space:nowrap;line-height:1.7}
+.sp-res{color:#2F6BF6;background:rgba(47,107,246,.10);border-color:rgba(47,107,246,.22)}
+.sp-src{color:#5b54e8;background:rgba(91,84,232,.10);border-color:rgba(91,84,232,.22)}
+.sp-hdr{color:#9333ea;background:rgba(147,51,234,.10);border-color:rgba(147,51,234,.22)}
+.sp-aud{color:#0e7490;background:rgba(14,116,144,.10);border-color:rgba(14,116,144,.22)}
+.sp-sub{color:#b45309;background:rgba(180,83,9,.10);border-color:rgba(180,83,9,.22)}
+.sp-oth{color:#4b5563;background:rgba(75,85,99,.10);border-color:rgba(75,85,99,.22)}
+.meta{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.meta .cat{background:var(--chip);color:var(--chiptx);border-radius:7px;padding:1px 7px;font-size:11.5px}
+.meta b{color:var(--text);font-weight:600}
+.f{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:7px 0;
   border-top:1px dashed var(--line);font-size:12.5px}
-.f:first-of-type{border-top:0}
+.f:first-of-type{border-top:0;margin-top:7px}
 .fx{min-width:0}
 .fn{word-break:break-all;color:var(--text)}
 .fd{color:var(--muted);font-size:11px;word-break:break-all;margin-top:2px}
-.fs{color:var(--muted);flex:none;font-size:11.5px}
-.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.acts button{padding:8px 14px;font-size:13px}
-.empty{color:var(--muted);text-align:center;padding:36px 10px}
-.foot{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.8}
+.fs{color:var(--muted);flex:none;font-size:11.5px;padding-top:1px}
+.more{color:var(--muted);font-size:12px;padding-top:7px;border-top:1px dashed var(--line)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts button{padding:8px 15px;font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:42px 12px}
+.empty svg{display:block;margin:0 auto 10px;opacity:.5}
+.idle{text-align:center;color:var(--muted);padding:34px 12px 18px}
+.idle svg{display:block;margin:0 auto 9px;opacity:.35}
+.idle .it{font-size:13.5px;font-weight:600;color:var(--text);opacity:.82}
+.idle .is{font-size:12px;margin-top:5px;line-height:1.95}
+
+/* 页脚 */
+.foot{color:var(--muted);font-size:11.5px;text-align:center;margin-top:auto;padding-top:26px;line-height:1.95}
+.foot .fl{font-size:12.5px;font-weight:700;color:var(--text);letter-spacing:.3px;margin-bottom:2px}
+.foot .fl i{font-style:normal;color:var(--brand)}
+
+/* 窄屏覆盖：放最后才盖得住上面的基础规则。分面行改成横向滑动一条，别把搜索框挤下去 */
+@media (max-width:560px){
+  .frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+  .frow::-webkit-scrollbar{display:none}
+  .frow .lb{position:sticky;left:0;background:var(--card);z-index:1;padding-right:4px}
+  .frow .fchip{flex:none}
+  .acts{flex-wrap:wrap}
+  .wrap{padding:14px 11px calc(28px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>我的资源离线查询</h1>
-  <div class="sub" id="sub">正在读取数据…</div>
-  <div class="searchrow">
-    <input id="q" type="search" placeholder="输入片名，例如：重案组" autocomplete="off" spellcheck="false" disabled>
-    <button id="go" disabled>搜索</button>
+
+  <div class="top">
+    <svg class="logo" viewBox="0 0 96 96" width="44" height="44" aria-hidden="true">
+<defs>
+<linearGradient id="lnbg" x1="8" y1="4" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#5C8DFF"/><stop offset="1" stop-color="#7A5CF5"/></linearGradient>
+<linearGradient id="lnsh" x1="48" y1="0" x2="48" y2="60" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="96" height="96" rx="23" fill="url(#lnbg)"/>
+<ellipse cx="48" cy="26" rx="45" ry="26" fill="url(#lnsh)"/>
+<g fill="none" stroke="#ffffff" stroke-width="7.4" stroke-linecap="round">
+<line x1="75" y1="55.2" x2="66" y2="70.8"/>
+<line x1="75" y1="55.2" x2="66" y2="70.8" transform="rotate(60 48 50)"/>
+<line x1="75" y1="55.2" x2="66" y2="70.8" transform="rotate(120 48 50)"/>
+<line x1="75" y1="55.2" x2="66" y2="70.8" transform="rotate(180 48 50)"/>
+<line x1="75" y1="55.2" x2="66" y2="70.8" transform="rotate(240 48 50)"/>
+<line x1="75" y1="55.2" x2="66" y2="70.8" transform="rotate(300 48 50)"/>
+</g>
+<circle cx="48" cy="50" r="13" fill="none" stroke="#ffffff" stroke-width="6.4"/>
+<circle cx="48" cy="50" r="4.6" fill="#ffffff"/>
+</svg>
+    <div>
+      <div class="bn">LinkNest<i>•</i>链巢</div>
+      <div class="bs">资源本地化 · 全程离线搜</div>
+    </div>
+    <div class="ver" id="ver"></div>
   </div>
-  <div class="bar" id="bar"><i id="barFill"></i></div>
-  <div class="tip" id="tip"></div>
+
+  <div class="hero">
+    <h1 class="ht">我的资源离线查询</h1>
+    <div class="sub" id="sub">正在读取数据…</div>
+    <div class="searchrow">
+      <div class="field">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="输入片名或包内文件名，例如：重案组" autocomplete="off" spellcheck="false" disabled>
+      </div>
+      <button id="go" disabled>搜索</button>
+    </div>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <div class="tip" id="tip"></div>
+
+    <div class="filters" id="filters">
+      <div class="frow" id="fCat"></div>
+      <div class="frow" id="fKind"></div>
+      <div class="frow" id="fSp"></div>
+      <div class="sortrow">
+        <span class="lb" style="width:auto">排序</span>
+        <select id="sort">
+          <option value="rel">相关度</option>
+          <option value="new">最新入库</option>
+          <option value="big">体积从大到小</option>
+          <option value="year">年份从新到旧</option>
+        </select>
+        <button class="clearf" id="clearf" style="display:none">清空筛选</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="idle" class="idle">
+    <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.6 15.6L20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <div class="it">输入片名开始搜索</div>
+    <div class="is">多个词用空格隔开（例如：重案组 1080p）· 简体繁体都能搜 · 也可以只点下面的分类/规格筛选</div>
+  </div>
+
   <div id="out"></div>
-  <div class="foot">离线只读索引 · 不含任何文件本体 · 链接失效或提取码错误请以网盘页面为准</div>
+
+  <div class="foot">
+    <div class="fl">LinkNest<i>•</i>链巢</div>
+    <div>离线只读索引 · 不含任何文件本体</div>
+    <div>链接失效或提取码错误请以网盘页面为准</div>
+    <div id="ver2"></div>
+  </div>
+
 </div>
 <script>
 (function(){
-  var PKGS={},GROUPS=[],LOADED=false;
+  var MF={},PKGS={},FILES={},META_DONE=0,META_ALL=0,PART_DONE=0,PART_ALL=0,CANSEARCH=false;
+  var FILTER={cat:'',kind:'',sp:{}},SORT='rel',TIMER=0,ALLDONE=false,DEEP_OK=false;
   var KIND_LB={ '115':'115网盘','baidu':'百度网盘','quark':'夸克网盘','aliyun':'阿里云盘',
     'guangya':'光鸭云盘','xunlei':'迅雷云盘','tianyi':'天翼云盘','pan123':'123云盘',
     'lanzou':'蓝奏云','uc':'UC网盘','yidong':'移动云盘','weicom':'腾讯微云','weiyun':'腾讯微云',
     'unicom':'联通云盘','ctfile':'城通网盘','magnet':'磁力','ed2k':'ED2K','other':'其它' };
+  var SP_CLS={src:'sp-src',res:'sp-res',hdr:'sp-hdr',aud:'sp-aud',trk:'sp-aud',
+    reg:'sp-sub',lang:'sp-sub',sub:'sp-sub',ed:'sp-oth',vid:'sp-oth'};
+  var CAP=60;
   var $=function(id){return document.getElementById(id)};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function fmtSize(n){n=Number(n||0);if(!n)return '';
     var u=['B','KB','MB','GB','TB'],i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}
     return (i?n.toFixed(n>=100?0:1):n)+' '+u[i]}
+  function fmtNum(n){return String(Number(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function setBar(p){var b=$('bar');b.style.display=p>=0&&p<100?'block':'none';$('barFill').style.width=Math.max(0,Math.min(100,p))+'%'}
-  function openUrl(p){
-    var u=p.u||'';
+  function openUrl(u,k,c){
+    u=u||'';
     if(!/^https?:/i.test(u))return '';
-    if((p.k==='115')&&p.c&&!/password=/i.test(u)){
-      u+=(u.indexOf('?')>=0?'&':'?')+'password='+encodeURIComponent(p.c);
-    }
+    if(k==='115'&&c&&!/password=/i.test(u))u+=(u.indexOf('?')>=0?'&':'?')+'password='+encodeURIComponent(c);
     return u;
   }
   function copy(t,btn){
@@ -84,56 +249,163 @@ button:disabled{opacity:.6}
     var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
     try{document.execCommand('copy')}catch(e){}ta.remove();done();
   }
-  function terms(){return ($('q').value||'').trim().toLowerCase().split(/[\s._\-]+/).filter(Boolean)}
-  function search(){
-    var ts=terms(); if(!ts.length){$('out').innerHTML='';return}
-    var t0=Date.now(),groups=[],total=0;
-    for(var i=0;i<GROUPS.length;i++){
-      var g=GROUPS[i],pid=g[0],files=g[1]||[],p=PKGS[pid];
-      if(!p)continue;
-      var titleLow=String(p.t||'').toLowerCase(),matched=[];
-      for(var j=0;j<files.length;j++){
-        var f=files[j],full=String(f[0]||''),low=full.toLowerCase(),ok=true;
-        for(var k=0;k<ts.length;k++){if(low.indexOf(ts[k])<0){ok=false;break}}
-        if(ok)matched.push(f);
-      }
-      /* 片名本身也参与匹配：有些条目的文件清单没抓到，但片名对得上 */
-      var titleHit=true;
-      for(var k2=0;k2<ts.length;k2++){if(titleLow.indexOf(ts[k2])<0){titleHit=false;break}}
-      if(!matched.length&&!titleHit)continue;
-      total+=matched.length;
-      groups.push({pid:pid,p:p,matched:matched,titleHit:titleHit});
+  function mfSize(s){ /* "res|2160p" */
+    if(!s)return '';
+    var i=s.indexOf('|');
+    return i<0?'':s.slice(i+1);
+  }
+  function chip(s){
+    var i=s.indexOf('|'),k=i<0?'':s.slice(0,i),t=i<0?s:s.slice(i+1);
+    return '<span class="sp '+(SP_CLS[k]||'sp-oth')+'">'+esc(t)+'</span>';
+  }
+
+  /* ---------- 筛选 ---------- */
+  function hasFilter(){return !!(FILTER.cat||FILTER.kind)||Object.keys(FILTER.sp).length>0}
+  function passFilter(p){
+    if(FILTER.cat&&p.cat!==FILTER.cat)return false;
+    if(FILTER.kind&&p.k!==FILTER.kind)return false;
+    var want=Object.keys(FILTER.sp);
+    if(want.length){
+      var sp=p.sp||[],got={};
+      for(var i=0;i<sp.length;i++)got[mfSize(sp[i])]=1;
+      for(var j=0;j<want.length;j++)if(!got[want[j]])return false;
     }
-    groups.sort(function(a,b){return (b.matched.length-a.matched.length)||((b.p.s||0)-(a.p.s||0))});
+    return true;
+  }
+  function facetRow(box,label,items,kind){
+    if(!items||!items.length){box.innerHTML='';return}
+    var h='<span class="lb">'+label+'</span>';
+    var sel=kind==='cat'?FILTER.cat:(kind==='kind'?FILTER.kind:null);
+    for(var i=0;i<items.length;i++){
+      var nm=items[i][0],n=items[i][1];
+      var on=(kind==='sp')?(!!FILTER.sp[nm]):(sel===nm);
+      h+='<button class="fchip'+(on?' on':'')+'" data-f="'+kind+'" data-v="'+esc(nm)+'">'+
+         esc(nm)+'<i>'+fmtNum(n)+'</i></button>';
+    }
+    box.innerHTML=h;
+  }
+  function pairList(obj,cap,skip0){
+    var a=[];
+    for(var k in obj)if(k&&obj[k]&&(!skip0||k!=='0'))a.push([k,obj[k]]);
+    a.sort(function(x,y){return y[1]-x[1]});
+    return cap?a.slice(0,cap):a;
+  }
+  function renderFacets(){
+    var has=MF.cat||MF.kind||MF.spc;
+    if(!has){return}
+    $('filters').classList.add('on');
+    facetRow($('fCat'),'分类',pairList(MF.cat||{}),'cat');
+    facetRow($('fKind'),'网盘',pairList(MF.kind||{}),'kind');
+    facetRow($('fSp'),'规格',pairList(MF.spc||{},22),'sp');
+    $('clearf').style.display=hasFilter()?'inline-block':'none';
+    Array.prototype.forEach.call(document.querySelectorAll('.fchip'),function(b){
+      b.onclick=function(){
+        var f=b.getAttribute('data-f'),v=b.getAttribute('data-v');
+        if(f==='cat')FILTER.cat=(FILTER.cat===v?'':v);
+        else if(f==='kind')FILTER.kind=(FILTER.kind===v?'':v);
+        else { if(FILTER.sp[v])delete FILTER.sp[v]; else FILTER.sp[v]=1; }
+        renderFacets();search();
+      };
+    });
+  }
+
+  /* ---------- 搜索 ---------- */
+  function schedule(){
+    clearTimeout(TIMER);
+    TIMER=setTimeout(search,220);
+  }
+  function search(){
+    if(!CANSEARCH)return;
+    var raw=($('q').value||'').trim(),q=raw.toLowerCase();
+    var ts=q?q.split(/[\s._\-]+/).filter(Boolean):[];
+    if(!ts.length&&!hasFilter()){
+      $('out').innerHTML='';$('idle').style.display='';
+      return;
+    }
+    $('idle').style.display='none';
+    var t0=Date.now(),rows=[],shown=0,total=0,fhits=0;
+    for(var pid in PKGS){
+      var p=PKGS[pid];
+      if(!passFilter(p))continue;
+      var titleHit=true,tl=String(p.t||'').toLowerCase();
+      for(var i=0;i<ts.length;i++){if(tl.indexOf(ts[i])<0){titleHit=false;break}}
+      var matched=[],fl=FILES[pid];
+      if(fl&&fl.length&&!titleHit){
+        for(var j=0;j<fl.length;j++){
+          var low=String(fl[j][0]||'').toLowerCase(),ok=true;
+          for(var k=0;k<ts.length;k++){if(low.indexOf(ts[k])<0){ok=false;break}}
+          if(ok)matched.push(fl[j]);
+        }
+      }
+      if(ts.length&&!titleHit&&!matched.length)continue;
+      total++;fhits+=matched.length;
+      rows.push({pid:pid,p:p,matched:matched,titleHit:titleHit});
+    }
     var ms=Date.now()-t0;
-    if(!groups.length){$('out').innerHTML='<div class="empty">没有找到包含「'+esc($('q').value)+'」的条目</div>';return}
-    var h='<div class="sum">命中 <b>'+groups.length+'</b> 条 · <b>'+total+'</b> 个文件 · '+ms+' ms</div>';
-    for(var m=0;m<groups.length;m++){
-      var it=groups[m],p2=it.p,ct=it.matched.length;
-      var u=openUrl(p2);
-      h+='<div class="pkg"><div class="ph"><span class="pt">'+esc(p2.t||'（无标题）')+'</span>'+
-         '<span class="kind">'+esc(KIND_LB[p2.k]||p2.k||'链接')+'</span></div>'+
-         '<div class="meta">'+(p2.cat?esc(p2.cat)+' · ':'')+
-         (ct?('命中 <b>'+ct+'</b> 个文件'):'片名命中（该条没有文件清单）')+
-         (p2.s?(' · '+fmtSize(p2.s)):'')+(p2.c?(' · 提取码 '+esc(p2.c)):'')+'</div>';
-      var show=it.matched.slice(0,5);
+    var cmp={
+      rel:function(a,b){return (b.matched.length-a.matched.length)||((b.p.s||0)-(a.p.s||0))},
+      new:function(a,b){return (b.p.at||0)-(a.p.at||0)},
+      big:function(a,b){return (b.p.s||0)-(a.p.s||0)},
+      year:function(a,b){return (Number(b.p.y)||0)-(Number(a.p.y)||0)}
+    }[SORT]||null;
+    if(cmp)rows.sort(cmp);
+    if(!rows.length){
+      $('out').innerHTML='<div class="empty">'+
+        '<svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.6 15.6L20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+
+        (raw?('没有找到包含「'+esc(raw)+'」的条目'):'没有符合筛选条件的条目')+
+        (ALLDONE?'':'<br><span style="font-size:12px">索引还在加载，结果会继续补</span>')+'</div>';
+      return;
+    }
+    var h='<div class="sum" id="sumline">命中 <b>'+fmtNum(total)+'</b> 条'+(ts.length?(' · 包内命中 <b>'+fmtNum(fhits)+'</b> 个文件'):'')+
+      ' · '+ms+' ms'+(total>CAP?(' · 只显示前 '+CAP+' 条，加词缩小范围'):'')+
+      (ALLDONE?'':' · <span style="color:var(--brand)">索引加载中，结果会继续补</span>')+'</div>';
+    for(var m=0;m<rows.length&&shown<CAP;m++,shown++){
+      var it=rows[m],p2=it.p,ct=it.matched.length;
+      var fl2=FILES[it.pid]||[],hasList=fl2.length>0;
+      var u=openUrl(p2.u,p2.k,p2.c);
+      h+='<div class="pkg" id="'+it.pid+'"><div class="ph"><span class="pt">'+esc(p2.t||'（无标题）')+'</span>'+
+         '<span class="kind">'+esc(KIND_LB[p2.k]||p2.k||'链接')+'</span>'+
+         (p2.cs==='d'?'<span class="bad" title="上次验链判定失效，网盘可能已恢复">上次验链失效</span>':'')+
+         '</div>';
+      if(p2.sp&&p2.sp.length){
+        h+='<div class="sps">';
+        for(var s2=0;s2<p2.sp.length&&s2<6;s2++)h+=chip(p2.sp[s2]);
+        h+='</div>';
+      }
+      h+='<div class="meta">'+
+         (p2.cat?('<span class="cat">'+esc(p2.cat)+'</span>'):'')+
+         (ct?('命中 <b>'+ct+'</b> 个文件'):
+           (hasList?('包里 '+fmtNum(p2.nf||fl2.length)+' 个文件（这个词没对上文件名）'):
+             (p2.nf?('包里 '+fmtNum(p2.nf)+' 个文件（本页未带清单）'):'没有文件清单')))+
+         (p2.s?('<span>'+fmtSize(p2.s)+'</span>'):'')+
+         (p2.y?('<span>'+esc(p2.y)+'</span>'):'')+
+         (p2.c?('<span>提取码 '+esc(p2.c)+'</span>'):'')+
+         '</div>';
+      var show=it.matched.slice(0,5),shown2=0;
       for(var n=0;n<show.length;n++){
         var full=String(show[n][0]||''),sl=full.lastIndexOf('/');
         var fnm=sl>=0?full.slice(sl+1):full,fdir=sl>=0?full.slice(0,sl):'';
-        /* 目录太长就把前面的层级收成「…」，只留最后两层，手机上不至于占半屏 */
-        if(fdir){
-          var segs=fdir.split('/').filter(function(x){return !!x});
-          if(segs.length>2)fdir='…/'+segs.slice(-2).join('/');
-        }
+        if(fdir){var segs=fdir.split('/').filter(function(x){return !!x});if(segs.length>2)fdir='…/'+segs.slice(-2).join('/')}
         h+='<div class="f"><div class="fx"><div class="fn">'+esc(fnm)+'</div>'+
            (fdir?('<div class="fd">'+esc(fdir)+'</div>'):'')+'</div><span class="fs">'+fmtSize(show[n][1])+'</span></div>';
       }
-      if(ct>show.length)h+='<div class="f"><span class="fn" style="color:var(--muted)">还有 '+(ct-show.length)+' 个文件…</span></div>';
+      if(ct>show.length)h+='<div class="more">还有 '+(ct-show.length)+' 个文件…</div>';
       h+='<div class="acts">'+
          (u?('<button data-open="'+esc(u)+'">打开链接</button>'):'')+
          '<button class="ghost" data-copy="'+esc(p2.u||'')+'">复制链接</button>'+
          (p2.c?('<button class="ghost" data-copy="'+esc(p2.c)+'">复制提取码</button>'):'')+
-         '</div></div>';
+         '<button class="ghost" data-copy="'+esc(location.href.split("#")[0]+"#p="+it.pid)+'">复制本条链接</button>'+
+         '</div>';
+      if(p2.al&&p2.al.length){
+        h+='<div class="acts" style="margin-top:6px">';
+        for(var a=0;a<p2.al.length;a++){
+          var ak=p2.al[a][2]||p2.k;
+          var au=openUrl(p2.al[a][0],ak,p2.al[a][1]||'');
+          h+=au?('<button class="ghost" data-open="'+esc(au)+'">备用 '+(a+1)+'（'+esc(KIND_LB[ak]||ak||'链接')+'）</button>'):'';
+        }
+        h+='</div>';
+      }
+      h+='</div>';
     }
     $('out').innerHTML=h;
     Array.prototype.forEach.call($('out').querySelectorAll('[data-open]'),function(b){
@@ -143,8 +415,8 @@ button:disabled{opacity:.6}
       b.onclick=function(){copy(b.getAttribute('data-copy'),b)};
     });
   }
-  /* 数据用 <script> 标签加载而不是 fetch：本地双击（file:// 协议）下 fetch 会被浏览器拦掉，
-     用 script 标签两种场景都能跑，也顺便不用管跨域。 */
+
+  /* ---------- 加载 ---------- */
   function addScript(src,ok,fail){
     var s=document.createElement('script');
     s.src=src;s.async=false;
@@ -152,42 +424,131 @@ button:disabled{opacity:.6}
     s.onerror=function(){fail&&fail(new Error(src+' 读取失败'))};
     document.head.appendChild(s);
   }
-  function ready(){
-    LOADED=true;setBar(100);
-    $('q').disabled=false;$('go').disabled=false;
-    $('sub').textContent='已加载 '+Object.keys(PKGS).length+' 条索引 · 输入片名开始搜索';
-    $('tip').textContent='';
-    $('q').focus();
-    $('q').oninput=function(){if(($('q').value||'').trim().length>=1)search();else $('out').innerHTML=''};
-    $('go').onclick=search;
-    $('q').onkeydown=function(e){if(e.key==='Enter')search()};
-    /* 支持直接带着关键词打开：#q=重案组，方便存成手机书签 */
-    var mm=(location.hash||'').match(/[#&?]q=([^&]*)/);
-    if(mm){$('q').value=decodeURIComponent(mm[1]);search()}
+  function loadedPkgs(){var n=0;for(var k in PKGS)n++;return n}
+  function updateSub(){
+    var n=loadedPkgs();
+    if(!ALLDONE){
+      $('sub').textContent='索引加载中 '+META_DONE+'/'+META_ALL+' 片 · 已载 '+fmtNum(n)+' 条'+
+        (MF.pkgs?(' / 全库 '+fmtNum(MF.pkgs)+' 条'):'');
+    }else{
+      $('sub').textContent='全库 '+fmtNum(MF.pkgs||n)+' 条'+
+        (MF.files?(' · '+fmtNum(MF.files)+' 个文件名'):'')+
+        (MF.dirs?(' · '+fmtNum(MF.dirs)+' 个目录'):'')+' · 输入片名开始搜索';
+    }
   }
-  function load(){
-    var tip=$('tip');
-    tip.textContent='正在读取版本清单…';
-    addScript('manifest.js',function(){
-      var mf=window.__BINGO_MF||{};
-      var keys=['meta.js'].concat(mf.parts||[]);
-      tip.textContent='正在加载索引（'+(mf.pkgs||0)+' 条 / '+(mf.files||0)+' 个文件）…';
-      setBar(2);
-      var i=0,done=0;
-      (function next(){
-        if(i>=keys.length){PKGS=window.__BINGO_PKGS||{};GROUPS=window.__BINGO_C||[];ready();return}
-        var k=keys[i++];
-        addScript(k,function(){
-          done++;setBar(Math.round(done/keys.length*100));
-          tip.textContent='正在加载索引 '+done+'/'+keys.length+' 片…';
-          next();
-        },function(e){tip.textContent='加载失败：'+(e&&e.message||e)});
-      })();
-    },function(e){
-      tip.textContent='加载失败：'+(e&&e.message||e)+'（请确认 index.html 与 manifest.js 等数据文件放在同一目录）';
+  function progress(){
+    var all=META_ALL+PART_ALL;
+    if(!all){setBar(100);return}
+    setBar(Math.round((META_DONE+PART_DONE)/all*100));
+  }
+  function enable(){
+    if(CANSEARCH)return;
+    CANSEARCH=true;$('q').disabled=false;$('go').disabled=false;
+    try{$('q').focus()}catch(e){}
+  }
+  function afterShard(){
+    updateSub();progress();
+    if(hasQuery())search();
+  }
+  function hasQuery(){return !!(($('q').value||'').trim()||hasFilter())}
+  function loadMeta(){
+    var list=MF.meta||[];
+    META_ALL=list.length;
+    if(!META_ALL){loadParts();return}
+    var i=0;
+    (function next(){
+      if(i>=META_ALL){loadParts();return}
+      addScript(list[i++],function(){
+        META_DONE++;
+        enable();
+        if(!DEEP_OK)deepLink();
+        afterShard();
+        next();
+      },function(e){$('tip').textContent='索引片加载失败：'+(e&&e.message||e)});
+    })();
+  }
+  function loadParts(){
+    var list=MF.parts||[];
+    PART_ALL=list.length;
+    if(!PART_ALL){ALLDONE=true;afterShard();return}
+    var i=0,scan=0;
+    (function next(){
+      if(i>=PART_ALL){ALLDONE=true;afterShard();return}
+      addScript(list[i++],function(){
+        PART_DONE++;
+        /* 包内清单：分片把 [pid, [[名字,字节],...]] 推入 __BINGO_C，这里建 pid -> 清单 的表 */
+        var arr=window.__BINGO_C||[];
+        for(;scan<arr.length;scan++){
+          var g=arr[scan];
+          if(g&&g[1]&&!FILES[g[0]])FILES[g[0]]=g[1];
+        }
+        afterShard();
+        next();
+      },function(e){$('tip').textContent='包内清单加载失败：'+(e&&e.message||e)});
+    })();
+  }
+  function deepLink(){
+    var mm=(location.hash||'').match(/[#&?]p=(p\d+)/);
+    if(!mm)return;
+    var pid=mm[1],p=PKGS[pid];
+    if(!p)return;             /* 这条还在后面的索引片里，等它到 */
+    DEEP_OK=true;
+    /* 直达进来就先把搜索词与筛选清掉，否则分片到齐后的重搜会把这张卡顶掉 */
+    $('q').value='';FILTER={cat:'',kind:'',sp:{}};
+    $('idle').style.display='none';
+    var u=openUrl(p.u,p.k,p.c);
+    var h='<div class="sum">这条是分享链接指过来的 · <button class="linkbtn" id="backsearch">重新搜索</button></div>'+
+      '<div class="pkg hl" id="'+pid+'"><div class="ph"><span class="pt">'+esc(p.t||'（无标题）')+'</span>'+
+      (p.cs==='d'?'<span class="bad" title="上次验链判定失效，网盘可能已恢复">上次验链失效</span>':'')+
+      '<span class="kind">'+esc(KIND_LB[p.k]||p.k||'链接')+'</span></div>';
+    if(p.sp&&p.sp.length){h+='<div class="sps">';for(var i=0;i<p.sp.length&&i<6;i++)h+=chip(p.sp[i]);h+='</div>'}
+    h+='<div class="meta">'+(p.cat?('<span class="cat">'+esc(p.cat)+'</span>'):'')+
+      (p.nf?('包里 '+fmtNum(p.nf)+' 个文件'):'')+(p.s?('<span>'+fmtSize(p.s)+'</span>'):'')+
+      (p.y?('<span>'+esc(p.y)+'</span>'):'')+(p.c?('<span>提取码 '+esc(p.c)+'</span>'):'')+'</div>'+
+      '<div class="acts">'+(u?('<button data-open="'+esc(u)+'">打开链接</button>'):'')+
+      '<button class="ghost" data-copy="'+esc(p.u||'')+'">复制链接</button>'+
+      (p.c?('<button class="ghost" data-copy="'+esc(p.c)+'">复制提取码</button>'):'')+'</div></div>';
+    $('out').innerHTML=h;
+    renderFacets();
+    if($('backsearch'))$('backsearch').onclick=function(){
+      /* 退掉直达态：清 hash、清结果，回到空态引导 */
+      DEEP_OK=false;
+      if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);
+      $('out').innerHTML='';$('idle').style.display='';
+      $('q').focus();
+    };
+    Array.prototype.forEach.call($('out').querySelectorAll('[data-open]'),function(b){
+      b.onclick=function(){window.open(b.getAttribute('data-open'),'_blank','noopener')};
+    });
+    Array.prototype.forEach.call($('out').querySelectorAll('[data-copy]'),function(b){
+      b.onclick=function(){copy(b.getAttribute('data-copy'),b)};
     });
   }
-  load();
+
+  function boot(){
+    $('tip').textContent='正在读取版本清单…';
+    addScript('manifest.js',function(){
+      var mf=window.__BINGO_MF||{};MF=mf;
+      if(mf.version)$('ver').textContent='数据 '+mf.version;
+      if(mf.version)$('ver2').textContent='数据版本 '+mf.version+(mf.exported_at?(' · 导出于 '+mf.exported_at):'');
+      window.__BINGO_PKGS=PKGS;   /* 分片 Object.assign 到这个对象上，PKGS 才是同一份 */
+      $('q').oninput=function(){schedule()};
+      $('go').onclick=function(){search()};
+      $('q').onkeydown=function(e){if(e.key==='Enter')search()};
+      $('sort').onchange=function(){SORT=$('sort').value;search()};
+      $('clearf').onclick=function(){
+        FILTER={cat:'',kind:'',sp:{}};renderFacets();search();
+      };
+      renderFacets();
+      $('tip').textContent='';
+      var mm=(location.hash||'').match(/[#&?]q=([^&]*)/);
+      if(mm)$('q').value=decodeURIComponent(mm[1]);
+      loadMeta();
+    },function(e){
+      $('tip').textContent='加载失败：'+(e&&e.message||e)+'（请确认 index.html 与 manifest.js 等数据文件放在同一目录）';
+    });
+  }
+  boot();
 })();
 </script>
 </body>
