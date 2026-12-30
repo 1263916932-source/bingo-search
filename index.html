@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4F8DFF">
 <meta name="referrer" content="no-referrer">
+<!-- 页面本身也不许被缓存：放到网上后一改数据，用户刷新就该看到新的 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>我的资源离线查询</title>
 <style>
 :root{
@@ -125,6 +129,23 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
 .idle .it{font-size:13.5px;font-weight:600;color:var(--text);opacity:.82}
 .idle .is{font-size:12px;margin-top:5px;line-height:1.95}
 
+/* QQ 群引导条：这个页面是要发给别人用的，所以得有一句话告诉他"想要完整的电脑版去哪拿"。
+   做成一条细带压在搜索卡下面：不抢搜索框的视线，也不像广告；窄屏下换行、复制键掉到右边。 */
+.promo,.promo:visited{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 13px;
+  border:1px solid rgba(79,141,255,.22);border-radius:14px;text-decoration:none;
+  background:linear-gradient(120deg,rgba(79,141,255,.10),rgba(111,92,245,.08));
+  color:var(--chiptx);font-size:12.5px;line-height:1.62;cursor:pointer;
+  transition:border-color .16s,background .16s}
+.promo:hover{border-color:rgba(79,141,255,.48)}
+.promo .pq{flex:none;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;
+  justify-content:center;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  box-shadow:0 6px 14px -8px rgba(79,141,255,.95)}
+.promo .pt2{flex:1;min-width:0}
+.promo b{font-weight:700;color:var(--brand);letter-spacing:.4px;white-space:nowrap}
+.promo .pc{flex:none;font-size:11.5px;font-weight:600;color:var(--brand);white-space:nowrap;
+  border:1px solid rgba(79,141,255,.42);border-radius:99px;padding:3px 10px;transition:.16s}
+.promo .pc.ok{color:#18a05a;border-color:rgba(24,160,90,.5);background:rgba(24,160,90,.08)}
+
 /* 页脚 */
 .foot{color:var(--muted);font-size:11.5px;text-align:center;margin-top:auto;padding-top:26px;line-height:1.95}
 .foot .fl{font-size:12.5px;font-weight:700;color:var(--text);letter-spacing:.3px;margin-bottom:2px}
@@ -138,6 +159,9 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
   .frow .fchip{flex:none}
   .acts{flex-wrap:wrap}
   .wrap{padding:14px 11px calc(28px + env(safe-area-inset-bottom))}
+  .promo{padding:9px 11px;gap:8px;font-size:12px}
+  .promo .pq{width:23px;height:23px;border-radius:8px}
+  .promo .pc{padding:2px 8px;font-size:11px}
 }
 </style>
 </head>
@@ -166,7 +190,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
 <circle cx="48" cy="50" r="4.6" fill="#ffffff"/>
 </svg>
     <div>
-      <div class="bn">LinkNest<i>•</i>链巢</div>
+      <div class="bn">LinkNest <i>•</i> 链巢</div>
       <div class="bs">资源本地化 · 全程离线搜</div>
     </div>
     <div class="ver" id="ver"></div>
@@ -202,6 +226,12 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
     </div>
   </div>
 
+  <a class="promo" id="promo" href="javascript:void(0)" role="button" title="点一下复制群号">
+    <span class="pq" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4.2 6.6a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v7.2a2.4 2.4 0 0 1-2.4 2.4H10l-3.6 3v-3h-.2a2.4 2.4 0 0 1-2.4-2.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9.2" cy="10.2" r="1.05" fill="currentColor"/><circle cx="12.4" cy="10.2" r="1.05" fill="currentColor"/><circle cx="15.6" cy="10.2" r="1.05" fill="currentColor"/></svg></span>
+    <span class="pt2">添加 QQ 群 <b>【1135579057】</b>，免费获取功能更齐全、更强的电脑版！</span>
+    <span class="pc" id="pcopy">复制群号</span>
+  </a>
+
   <div id="idle" class="idle">
     <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.6 15.6L20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <div class="it">输入片名开始搜索</div>
@@ -211,7 +241,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
   <div id="out"></div>
 
   <div class="foot">
-    <div class="fl">LinkNest<i>•</i>链巢</div>
+    <div class="fl">LinkNest <i>•</i> 链巢</div>
     <div>离线只读索引 · 不含任何文件本体</div>
     <div>链接失效或提取码错误请以网盘页面为准</div>
     <div id="ver2"></div>
@@ -424,6 +454,13 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
     s.onerror=function(){fail&&fail(new Error(src+' 读取失败'))};
     document.head.appendChild(s);
   }
+  /* 分片地址带上数据版本号：同一版走缓存（手机上不用每次重下 100+MB），
+     换了数据版本号就变，浏览器必定重新取，不会新旧混着用。 */
+  function vq(src){
+    var v=MF&&MF.version;
+    if(!v)return src;
+    return src+(src.indexOf('?')<0?'?':'&')+'v='+encodeURIComponent(v);
+  }
   function loadedPkgs(){var n=0;for(var k in PKGS)n++;return n}
   function updateSub(){
     var n=loadedPkgs();
@@ -458,7 +495,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
     var i=0;
     (function next(){
       if(i>=META_ALL){loadParts();return}
-      addScript(list[i++],function(){
+      addScript(vq(list[i++]),function(){
         META_DONE++;
         enable();
         if(!DEEP_OK)deepLink();
@@ -474,7 +511,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
     var i=0,scan=0;
     (function next(){
       if(i>=PART_ALL){ALLDONE=true;afterShard();return}
-      addScript(list[i++],function(){
+      addScript(vq(list[i++]),function(){
         PART_DONE++;
         /* 包内清单：分片把 [pid, [[名字,字节],...]] 推入 __BINGO_C，这里建 pid -> 清单 的表 */
         var arr=window.__BINGO_C||[];
@@ -526,8 +563,13 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var
   }
 
   function boot(){
+    /* 群号点一下就复制：手机上手动抄 10 位数字最容易抄错 */
+    $('promo').onclick=function(){copy('1135579057',$('pcopy'))};
     $('tip').textContent='正在读取版本清单…';
-    addScript('manifest.js',function(){
+    /* manifest.js 每次都带时间戳取：它是页面的「版本户口」，一旦被缓存住，旁边数据换
+       成新的了页面还是旧的（用户就是这样看到 567,426 条的老页面）。分片则按版本号取，
+       同一版只下一次，数据换了才重下。 */
+    addScript('manifest.js?t='+Date.now(),function(){
       var mf=window.__BINGO_MF||{};MF=mf;
       if(mf.version)$('ver').textContent='数据 '+mf.version;
       if(mf.version)$('ver2').textContent='数据版本 '+mf.version+(mf.exported_at?(' · 导出于 '+mf.exported_at):'');
